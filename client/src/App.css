@@ -1,0 +1,908 @@
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(100% - 112px, 1320px);
+  margin: 0 auto;
+}
+
+.topbar {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  background: var(--red);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-style: italic;
+}
+
+.brand-name,
+.topbar-date,
+.topbar-link,
+.eyebrow,
+.scroll-cue,
+.voyage-card-top,
+.voyage-label,
+.voyage-date,
+.field-group > legend,
+.result-kicker,
+.result-footnote,
+.empty-result-index,
+.footer {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+}
+
+.brand-name {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.topbar-date {
+  color: var(--ink-soft);
+}
+
+.topbar-link {
+  color: var(--red);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+}
+
+.topbar-link span {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 15px;
+  transition: transform 160ms ease;
+}
+
+.topbar-link:hover span {
+  transform: translate(2px, 2px);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(380px, 0.96fr);
+  align-items: center;
+  gap: 8%;
+  padding: 78px 0 86px;
+}
+
+.intro-copy {
+  max-width: 610px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 23px;
+  color: var(--red);
+}
+
+.eyebrow-rule {
+  width: 24px;
+  height: 1px;
+  display: inline-block;
+  background: currentColor;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+h1 {
+  margin-bottom: 22px;
+  font-size: clamp(52px, 6vw, 82px);
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+
+h1 span {
+  color: var(--red);
+  font-style: italic;
+}
+
+.intro-description {
+  max-width: 460px;
+  margin-bottom: 30px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.scroll-icon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink-line);
+  border-radius: 50%;
+  color: var(--red);
+  font-size: 14px;
+  transition: transform 160ms ease;
+}
+
+.scroll-cue:hover .scroll-icon {
+  transform: translateY(3px);
+}
+
+.voyage-card {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--ink-line);
+  background:
+    radial-gradient(ellipse at 70% 54%, var(--red-wash), transparent 58%),
+    rgba(146, 20, 12, 0.025);
+}
+
+.voyage-card-top,
+.voyage-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.voyage-card-top {
+  color: var(--ink-soft);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.ship-illustration {
+  height: 205px;
+  margin: 3px -15px 0;
+}
+
+.ship-illustration svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ship-smoke,
+.ship-deck,
+.ship-detail,
+.ship-hull,
+.ship-water {
+  fill: none;
+  stroke: var(--red);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ship-smoke,
+.ship-deck,
+.ship-detail {
+  stroke-width: 3;
+}
+
+.ship-deck {
+  fill: var(--paper);
+}
+
+.ship-hull {
+  fill: var(--red);
+  stroke-width: 2;
+}
+
+.ship-water {
+  stroke-width: 2;
+  opacity: 0.62;
+}
+
+.ship-window {
+  fill: var(--paper);
+}
+
+.voyage-card-bottom {
+  justify-content: flex-start;
+  gap: 15px;
+}
+
+.voyage-card-bottom > div {
+  display: grid;
+  gap: 2px;
+}
+
+.voyage-label {
+  color: var(--ink-faint);
+  font-size: 8px;
+}
+
+.voyage-card-bottom strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.route-line {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  margin: 9px 5px 0;
+  background: var(--ink-line);
+}
+
+.route-line::before,
+.route-line::after,
+.route-line i {
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--red);
+  border-radius: 50%;
+  background: var(--paper);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.route-line::before {
+  left: 0;
+}
+
+.route-line::after {
+  right: 0;
+  background: var(--red);
+}
+
+.route-line i {
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border: 0;
+  background: var(--red);
+}
+
+.voyage-date {
+  margin-top: 15px;
+  color: var(--ink-faint);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+}
+
+.voyage-date span {
+  margin: 0 5px;
+  color: var(--red);
+}
+
+.predictor-section {
+  padding: 36px 0 68px;
+  border-top: 1px solid var(--ink-line);
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 29px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: clamp(30px, 3.2vw, 42px);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.section-note {
+  margin: 0 0 5px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  border: 1px solid var(--ink-line);
+}
+
+.passenger-form {
+  padding: 29px 34px 30px;
+}
+
+.field-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field-group > legend {
+  width: 100%;
+  padding: 0 0 15px;
+  border-bottom: 1px solid var(--ink-line);
+  color: var(--red);
+}
+
+.field-group > legend span {
+  margin-left: 8px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 22px;
+  padding: 19px 0 24px;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.optional {
+  color: var(--ink-faint);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 43px;
+  padding: 9px 11px;
+  border: 1px solid var(--ink-line);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 13px;
+}
+
+.field input::placeholder {
+  color: var(--ink-faint);
+}
+
+.field select {
+  cursor: pointer;
+}
+
+.input-with-prefix,
+.input-with-suffix {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-prefix > span,
+.input-with-suffix > span {
+  position: absolute;
+  color: var(--ink-faint);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.input-with-prefix > span {
+  left: 12px;
+  color: var(--red);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+}
+
+.input-with-prefix input {
+  padding-left: 27px;
+}
+
+.input-with-suffix > span {
+  right: 11px;
+}
+
+.input-with-suffix input {
+  padding-right: 55px;
+}
+
+.sex-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sex-field legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.choice-row {
+  display: flex;
+  gap: 8px;
+}
+
+.choice-card {
+  min-height: 43px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--ink-line);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.choice-card.is-selected {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-wash);
+}
+
+.choice-card input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.choice-symbol {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+}
+
+.family-group {
+  padding-top: 1px;
+}
+
+.family-group .form-grid {
+  padding-bottom: 23px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding-top: 1px;
+}
+
+.submit-button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 0 16px;
+  border: 1px solid var(--red);
+  color: var(--paper);
+  background: var(--red);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  color: var(--red);
+  background: var(--paper);
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.button-arrow {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.reset-button {
+  padding: 8px 0;
+  border: 0;
+  color: var(--ink-soft);
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-line);
+  text-underline-offset: 4px;
+}
+
+.reset-button:hover {
+  color: var(--red);
+}
+
+.result-panel {
+  min-height: 100%;
+  display: flex;
+  align-items: stretch;
+  padding: 30px;
+  color: var(--paper);
+  background: var(--red);
+}
+
+.empty-result,
+.result-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.empty-result {
+  justify-content: center;
+  min-height: 330px;
+}
+
+.result-mark,
+.result-stamp {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 27px;
+  border: 1px solid var(--paper-line);
+  border-radius: 50%;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.result-kicker {
+  margin-bottom: 12px;
+  color: rgba(255, 248, 240, 0.7);
+  font-size: 9px;
+}
+
+.empty-result h3,
+.result-content h3 {
+  max-width: 310px;
+  margin-bottom: 13px;
+  color: var(--paper);
+  font-size: clamp(25px, 2.4vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.empty-result > p:not(.result-kicker),
+.result-description {
+  max-width: 310px;
+  margin-bottom: 0;
+  color: rgba(255, 248, 240, 0.78);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.empty-result-index {
+  margin-top: 36px;
+  color: rgba(255, 248, 240, 0.55);
+  font-size: 9px;
+}
+
+.result-positive .result-stamp {
+  font-size: 23px;
+}
+
+.probability {
+  width: 100%;
+  margin-top: 34px;
+}
+
+.probability-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: rgba(255, 248, 240, 0.8);
+  font-size: 11px;
+}
+
+.probability-heading strong {
+  color: var(--paper);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.probability-track {
+  height: 3px;
+  overflow: hidden;
+  background: rgba(255, 248, 240, 0.3);
+}
+
+.probability-track span {
+  height: 100%;
+  display: block;
+  background: var(--paper);
+  transition: width 350ms ease;
+}
+
+.result-footnote {
+  margin: auto 0 0;
+  padding-top: 34px;
+  color: rgba(255, 248, 240, 0.58);
+  font-size: 8px;
+}
+
+.error-result h3 {
+  font-size: 28px;
+}
+
+.footer {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--ink-line);
+  color: var(--ink-faint);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.footer a {
+  color: var(--red);
+  text-decoration: none;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    width: min(100% - 64px, 760px);
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.85fr);
+    gap: 5%;
+    padding: 64px 0 70px;
+  }
+
+  .voyage-card {
+    min-height: 300px;
+    padding-inline: 17px;
+  }
+
+  .ship-illustration {
+    height: 180px;
+  }
+
+  .form-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(250px, 0.9fr);
+  }
+
+  .passenger-form {
+    padding-inline: 24px;
+  }
+
+  .result-panel {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 40px, 560px);
+  }
+
+  .topbar {
+    min-height: 74px;
+  }
+
+  .topbar-date {
+    display: none;
+  }
+
+  .topbar-meta {
+    gap: 0;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 56px 0 60px;
+  }
+
+  .intro-copy {
+    max-width: 560px;
+  }
+
+  h1 {
+    font-size: clamp(50px, 11vw, 72px);
+  }
+
+  .voyage-card {
+    min-height: 300px;
+  }
+
+  .ship-illustration {
+    height: 186px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-note {
+    margin-top: 10px;
+  }
+
+  .form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .result-panel {
+    min-height: 300px;
+  }
+
+  .empty-result {
+    min-height: 240px;
+  }
+
+  .footer {
+    min-height: 80px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+
+  .footer span:nth-child(2) {
+    order: 1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    width: min(100% - 32px, 400px);
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .topbar-link {
+    font-size: 8px;
+  }
+
+  .intro {
+    padding-top: 45px;
+  }
+
+  .intro-description {
+    font-size: 14px;
+  }
+
+  .voyage-card {
+    min-height: 274px;
+    padding: 17px 14px 14px;
+  }
+
+  .ship-illustration {
+    height: 163px;
+  }
+
+  .voyage-card-bottom {
+    gap: 9px;
+  }
+
+  .voyage-card-bottom strong {
+    font-size: 12px;
+  }
+
+  .predictor-section {
+    padding-top: 30px;
+  }
+
+  .passenger-form {
+    padding: 22px 18px 23px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding-top: 16px;
+  }
+
+  .choice-card {
+    min-height: 44px;
+  }
+
+  .family-group .form-grid {
+    padding-bottom: 20px;
+  }
+
+  .form-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+
+  .result-panel {
+    padding: 24px 21px;
+  }
+
+  .footer {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
